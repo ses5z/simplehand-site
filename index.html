@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleHand · Free AI guides and practical prompts</title>
+<meta name="description" content="Start with free AI guides full of tested prompts, then go deeper with short, practical guides. Plain steps, no jargon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F0E8; --bg2:#ECE6DB; --card:#FBF9F5; --ink:#141414; --ink2:#4A4640; --line:#DCD4C6;
+  --accent:#C9661F; --accent-ink:#141414; --cover-bg:#141414;
+  --shadow:0 1px 2px rgba(20,20,20,.06),0 12px 32px -12px rgba(20,20,20,.18);
+  --radius:14px;
+  --sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212; --bg2:#181818; --card:#1C1C1C; --ink:#F2EEE7; --ink2:#B7AFA3; --line:#2C2A27;
+    --accent:#E8833A; --accent-ink:#141414; --cover-bg:#0D0D0D;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:14px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.nav a.link{font-size:15px;color:var(--ink2);text-decoration:none;margin-left:22px}
+.nav a.link:hover{color:var(--ink)}
+
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.kindle{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 34px;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;color:var(--ink2)}
+.kindle b{color:var(--ink)}
+.kindle a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.kindle a:hover{text-decoration:underline}
+.rule{width:44px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:28px}
+h1{font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-family:var(--serif);font-size:clamp(19px,2.1vw,22px);line-height:1.5;color:var(--ink2);max-width:34ch;margin:0 0 34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.btn.ghost{border:1.5px solid var(--line);margin-left:10px}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn .arr{transition:transform .2s ease}.btn:hover .arr{transform:translateX(3px)}
+
+.stack{position:relative;height:380px}
+.stack img{position:absolute;width:78%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:var(--shadow);background:var(--cover-bg)}
+.stack img:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+.stack img:nth-child(2){left:11%;top:110px;transform:rotate(0deg);z-index:2}
+.stack img:nth-child(3){right:0;top:200px;transform:rotate(6deg)}
+
+.proof{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:96px;font-size:15px;color:var(--ink2)}
+.proof b{color:var(--ink);font-weight:600}
+
+h2{font-weight:800;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+.sub{font-family:var(--serif);color:var(--ink2);font-size:19px;margin:0 0 40px;max-width:52ch}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin:0 0 14px;text-transform:uppercase}
+
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:28px}
+.books.two{grid-template-columns:repeat(2,1fr)}
+.group{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:8px 0 16px}
+.book{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.book:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.book .img{background:var(--cover-bg);aspect-ratio:16/9;overflow:hidden}
+.book .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.book:hover .img img{transform:scale(1.03)}
+.book .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.book h3{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0}
+.book p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.55}
+.meta{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.price{font-weight:700;font-size:18px}
+.go{font-weight:600;font-size:15px;color:var(--accent)}
+
+.kit{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:#141414;color:#F2EEE7;border-radius:20px;padding:44px;margin:0 0 110px;text-decoration:none;transition:transform .25s ease}
+.kit:hover{transform:translateY(-3px)}
+.kit .pair{display:flex;flex-direction:column;gap:14px}
+.kit .pair img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#141414;border-radius:8px;border:1px solid #2C2A27}
+.kit .eyebrow{color:#E8833A}
+.kit h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.kit p{color:#B7AFA3;font-family:var(--serif);font-size:18px;margin:0 0 22px}
+.kit .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kit .now{font-size:28px;font-weight:800}
+.kit .was{color:#8A8378;text-decoration:line-through}
+.kit .save{background:#E8833A;color:#141414;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}
+
+.free .books .book{border-color:var(--accent)}
+.free .price{color:var(--accent)}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.code{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--bg2);border:1px dashed var(--accent);border-radius:var(--radius);padding:22px 26px;margin:4px 0 96px}
+.code p{margin:0;color:var(--ink2)}.code b{color:var(--ink)}
+.code .c{font-weight:800;letter-spacing:.14em;font-size:20px;color:var(--accent);border:2px dashed var(--accent);padding:8px 16px;border-radius:10px}
+.divider{height:1px;background:var(--line);margin:0 0 72px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:0 0 110px}
+.how .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--accent);line-height:1}
+.how h4{font-size:19px;margin:14px 0 8px}
+.how p{margin:0;color:var(--ink2);font-size:16px}
+
+.faq{max-width:760px;margin:0 0 110px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-weight:400;font-size:24px;line-height:1;transition:transform .2s ease}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--ink2);margin:12px 0 0;max-width:62ch}
+
+.signup{background:var(--bg2);border-radius:20px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-bottom:80px}
+.signup h2{font-size:clamp(26px,3vw,34px)}
+.signup p{color:var(--ink2);margin:0;font-family:var(--serif);font-size:18px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input[type=email]{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input[type=email]:focus{outline:none;border-color:var(--accent)}
+form button{border:0;cursor:pointer;font:inherit}
+.msg{width:100%;font-size:15px;color:var(--ink2);margin-top:6px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink2)}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes settle1{from{opacity:0;transform:rotate(-2deg) translateY(30px)}to{opacity:1;transform:rotate(-6deg)}}
+@keyframes settle2{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes settle3{from{opacity:0;transform:rotate(2deg) translateY(30px)}to{opacity:1;transform:rotate(6deg)}}
+.hero .copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .copy>*:nth-child(2){animation-delay:.08s}.hero .copy>*:nth-child(3){animation-delay:.16s}.hero .copy>*:nth-child(4){animation-delay:.24s}
+.stack img:nth-child(1){animation:settle1 .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.stack img:nth-child(2){animation:settle2 .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.stack img:nth-child(3){animation:settle3 .9s .4s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:40px;gap:40px}
+  .stack{height:300px;max-width:420px}
+  .books{grid-template-columns:1fr 1fr}
+  .kit,.signup{grid-template-columns:1fr;padding:32px}
+  .how{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:600px){
+  .books,.books.two{grid-template-columns:1fr}
+  .nav a.link{display:none}
+  .btn.ghost{margin:10px 0 0}
+  .proof{gap:14px;margin-bottom:64px}
+  .kit,.how,.faq{margin-bottom:72px}
+}
+
+/* ===== FUTURISTIC LAYER (demo) ===== */
+.hero{position:relative;isolation:isolate;margin-top:8px;padding:72px 56px 64px;border-radius:28px;color:#F2EEE7;background:#111}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:radial-gradient(520px 320px at 78% 30%,rgba(232,131,58,.32),transparent 70%),
+             radial-gradient(1px 1px at 1px 1px,rgba(255,255,255,.16) 1px,transparent 0) 0 0/22px 22px,#111;
+  animation:breathe 7s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;padding:1px;
+  background:linear-gradient(135deg,rgba(232,131,58,.7),rgba(255,255,255,.06) 40%,rgba(232,131,58,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@keyframes breathe{50%{filter:brightness(1.15)}}
+.hero .lede{color:#B7AFA3}
+.hero h1 em{background:linear-gradient(100deg,#E8833A 0%,#FFB45C 25%,#FFE3A8 40%,#FFB45C 55%,#E8833A 75%,#C9661F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite;filter:drop-shadow(0 0 18px rgba(232,131,58,.35))}
+@keyframes flow{0%{background-position:100% 50%}100%{background-position:-150% 50%}}
+@media(prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+.hero .btn.ghost{border-color:#3a3631;color:#F2EEE7}.hero .btn.ghost:hover{border-color:#E8833A}
+.hero .rule{box-shadow:0 0 18px #E8833A}
+.tag,.eyebrow,.group,.nav .brand{font-family:"JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.08em!important}
+.btn.primary{position:relative;overflow:hidden;box-shadow:0 0 0 0 rgba(232,131,58,.0),0 8px 28px -10px #E8833A}
+.btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn.primary:hover::after{left:120%}
+.book{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.book:hover{transform:translateY(-6px);border-color:var(--accent)!important;
+  box-shadow:0 0 0 1px var(--accent),0 18px 40px -14px rgba(232,131,58,.55)}
+@media(max-width:720px){.hero{padding:44px 22px 40px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}.btn.primary::after{display:none}}
+
+/* ===== LIVE PROMPT CARD (demo) ===== */
+.chat{position:absolute;left:-6%;bottom:-18px;z-index:5;width:74%;background:rgba(22,22,22,.92);border:1px solid #3a3631;border-radius:16px;
+  padding:14px 16px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.8),0 0 0 1px rgba(232,131,58,.25);backdrop-filter:blur(6px);color:#F2EEE7;font-size:14px}
+.chat .bar{display:flex;gap:6px;margin-bottom:12px}.chat .bar i{width:9px;height:9px;border-radius:50%;background:#3a3631}.chat .bar i:first-child{background:#E8833A}
+.chat .you{display:flex;gap:8px;align-items:center;background:#222;border:1px solid #333;border-radius:10px;padding:9px 11px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+.chat .you b{color:#E8833A;font-weight:700}
+.chat .type{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid #E8833A;animation:typing 10s steps(24) infinite,caret .8s step-end infinite}
+.chat .ai{margin-top:12px;display:grid;gap:7px}
+.chat .ai div{display:flex;gap:9px;align-items:center;opacity:0;transform:translateY(4px);animation:line 10s infinite}
+.chat .ai div::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:rgba(232,131,58,.18);color:#E8833A;font-size:11px;font-weight:800;display:grid;place-items:center}
+.chat .ai span{color:#B7AFA3;margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.chat .ai div:nth-child(2){animation-delay:.5s}.chat .ai div:nth-child(3){animation-delay:1s}
+.chat .lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;color:#7d766c;margin:12px 0 -4px;opacity:0;animation:line 10s infinite}
+@keyframes typing{0%{width:0}30%,92%{width:24ch}100%{width:24ch}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes line{0%,36%{opacity:0;transform:translateY(4px)}42%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+.hero .copy,.stack{position:relative}
+@media(max-width:720px){.stack{height:330px}.chat{left:0;width:100%;bottom:-6px}.stack img{width:70%}}
+@media(prefers-reduced-motion:reduce){.chat .type{animation:none;width:24ch}.chat .ai div,.chat .lbl{animation:none;opacity:1;transform:none}}
+
+/* ===== HERO LIGHT MODE ===== */
+@media (prefers-color-scheme:light){
+  .hero{background:#FBF8F2;color:var(--ink)}
+  .hero::before{background:radial-gradient(520px 320px at 78% 30%,rgba(232,131,58,.22),transparent 70%),
+             radial-gradient(1px 1px at 1px 1px,rgba(20,20,20,.13) 1px,transparent 0) 0 0/22px 22px,#FBF8F2}
+  .hero::after{background:linear-gradient(135deg,rgba(201,102,31,.55),rgba(20,20,20,.06) 40%,rgba(201,102,31,.3))}
+  .hero .lede{color:var(--ink2)}
+  .hero .btn.ghost{border-color:var(--line);color:var(--ink)}.hero .btn.ghost:hover{border-color:var(--accent)}
+  .kit{background:radial-gradient(600px 300px at 85% 20%,rgba(232,131,58,.14),transparent 70%),#FBF8F2;color:var(--ink);border:1px solid rgba(201,102,31,.35);box-shadow:0 18px 40px -22px rgba(201,102,31,.35)}
+  .kit p{color:var(--ink2)}.kit .was{color:#8A8378}.kit .eyebrow{color:var(--accent)}
+  .kit .pair img{border-color:var(--line)}
+  .hero h1 em{background-image:linear-gradient(100deg,#C9661F 0%,#E8833A 25%,#F5B25E 40%,#E8833A 55%,#C9661F 75%,#A9521A 100%);filter:drop-shadow(0 0 14px rgba(232,131,58,.25))}
+}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ico.x{-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+.ico.pin{-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+.link.sico{display:inline-flex;align-items:center}.link.sico:hover{color:var(--accent)}
+footer .ico{width:15px;height:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="https://simplehand.net/"><span style="width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block"></span>SIMPLEHAND</a>
+    <div><a class="link" href="#free">Free guides</a><a class="link" href="#books">Full guides</a><a class="link" href="#faq">FAQ</a><a class="link sico" href="https://x.com/SimpleHand" target="_blank" rel="noopener" aria-label="SimpleHand on X" title="X"><span class="ico x"></span></a><a class="link sico" href="https://www.pinterest.com/trySimpleHand/" target="_blank" rel="noopener" aria-label="SimpleHand on Pinterest" title="Pinterest"><span class="ico pin"></span></a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="copy">
+      <div class="rule"></div>
+      <h1>New to AI?<br>Start <em>free.</em></h1>
+      <p class="lede">Three free guides with tested prompts for work, job hunting and AI scams. Fill in the brackets, paste, done.</p>
+      <div><a class="btn primary" href="#free">Get a free guide <span class="arr">→</span></a><a class="btn ghost" href="#books">See the full guides</a></div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img src="https://public-files.gumroad.com/v5evc62j5e51a7og7wu3ze3yvrqc" alt="">
+      <img src="https://public-files.gumroad.com/o11jmtrmcjtznb06uof1zx8g3zp3" alt="">
+      <img src="https://public-files.gumroad.com/2yqq8nwqif5kjy0gh0b0n4lxtzdk" alt="">
+    <div class="chat"><div class="bar"><i></i><i></i><i></i></div>
+        <div class="you"><b>&gt;</b><span class="type">Turn my notes into tasks</span></div>
+        <p class="lbl">AI · 3 TASKS FOUND</p>
+        <div class="ai"><div>Send budget draft<span>Fri</span></div><div>Book client call<span>Tue</span></div><div>Update Q4 slides<span>Thu</span></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="proof"><span><b>25+ tested prompts</b> free</span><span>Works with <b>ChatGPT and Claude</b></span><span><b>Free plans</b> are enough</span><span><b>Instant PDF</b>, yours to keep</span></div>
+
+  <section id="free" class="free">
+    <p class="eyebrow reveal">Start here · Free</p>
+    <h2 class="reveal">Pick a free guide</h2>
+    <p class="sub reveal">Pay $0, or what you like. The PDF lands in your inbox in minutes.</p>
+    <div class="books">
+      <a class="book reveal" href="https://simplehand.net/l/free-ai-prompts-workday">
+        <div class="img"><img src="https://public-files.gumroad.com/o11jmtrmcjtznb06uof1zx8g3zp3" alt="10 Copy-Paste Prompts for Your Busiest Workday cover"></div>
+        <div class="body"><span class="tag">AI at work · 8 pages</span><h3>10 Copy-Paste Prompts for Your Busiest Workday</h3><p>Emails, long threads, meeting notes and polite no's, done in minutes.</p><div class="meta"><span class="price">Free</span><span class="go">Get it free →</span></div></div>
+      </a>
+      <a class="book reveal" href="https://simplehand.net/l/free-cv-interview-prompts">
+        <div class="img"><img src="https://public-files.gumroad.com/v5evc62j5e51a7og7wu3ze3yvrqc" alt="9 Prompts to Get Called Back and Walk In Ready cover"></div>
+        <div class="body"><span class="tag">Job hunting · 12 pages</span><h3>9 Prompts to Get Called Back and Walk In Ready</h3><p>Tailor your CV to the job post and practice the interview, with every fact still yours.</p><div class="meta"><span class="price">Free</span><span class="go">Get it free →</span></div></div>
+      </a>
+      <a class="book reveal" href="https://simplehand.net/l/free-ai-scam-kit">
+        <div class="img"><img src="https://public-files.gumroad.com/2yqq8nwqif5kjy0gh0b0n4lxtzdk" alt="Stop an AI Scam in the First Minute cover"></div>
+        <div class="body"><span class="tag">Scam safety · 13 pages</span><h3>Stop an AI Scam in the First Minute</h3><p>Three rules, a 60-second phone script and 6 prompts to check anything before you pay.</p><div class="meta"><span class="price">Free</span><span class="go">Get it free →</span></div></div>
+      </a>
+    </div>
+  </section>
+
+  <div class="code reveal"><p><b>Liked a free guide?</b> Free-guide readers save 15% on any full guide. The code doesn't expire.</p><span class="c">STARTER15</span></div>
+
+  <section id="books">
+    <p class="eyebrow reveal">Full guides</p>
+    <h2 class="reveal">Ready to go deeper?</h2>
+    <p class="sub reveal">Each full guide does one job, with step-by-step chapters, a 7-day plan and many more tested prompts.</p>
+    <p class="group reveal">Work &amp; careers</p>
+    <div class="books">
+      <a class="book reveal" href="https://simplehand.net/l/claude-for-busy-people">
+        <div class="img"><img src="https://public-files.gumroad.com/f7hcthrh0ei2wnue5jy06pzzjx5s" alt="Claude for Busy People cover"></div>
+        <div class="body"><span class="tag">AI productivity · 203 pages</span><h3>Claude for Busy People</h3><p>Get real work done with Claude: email, documents, research and planning, explained in plain steps.</p><div class="meta"><span class="price">$7.99</span><span class="go">View guide →</span></div></div>
+      </a>
+      <a class="book reveal" href="https://simplehand.net/l/cv-that-gets-called-back">
+        <div class="img"><img src="https://public-files.gumroad.com/v366qiz86okofa85brh3u5mp82vy" alt="The CV That Gets Called Back cover"></div>
+        <div class="body"><span class="tag">Job search · 57 pages</span><h3>The CV That Gets Called Back</h3><p>Tailor your CV and cover letter for every job in about 30 minutes, in your own voice.</p><div class="meta"><span class="price">$6.99</span><span class="go">View guide →</span></div></div>
+      </a>
+      <a class="book reveal" href="https://simplehand.net/l/interview-ready">
+        <div class="img"><img src="https://public-files.gumroad.com/n50d2lxq8blxm91ukfyjtfw3ik5f" alt="Walk Into the Interview Ready cover"></div>
+        <div class="body"><span class="tag">Interviews · 59 pages</span><h3>Walk Into the Interview Ready</h3><p>Practice with AI as your interview partner: real questions, honest feedback, your own words.</p><div class="meta"><span class="price">$6.99</span><span class="go">View guide →</span></div></div>
+      </a>
+    </div>
+    <div class="kindle reveal"><span><b>Prefer Kindle?</b> Also on Amazon:</span><a href="https://www.amazon.com/dp/B0H4HBGS32" target="_blank" rel="noopener">Claude for Busy People →</a><a href="https://www.amazon.com/dp/B0HJ78RBFV" target="_blank" rel="noopener">The CV That Gets Called Back →</a><a href="https://www.amazon.com/dp/B0GX36Y5DS" target="_blank" rel="noopener">Walk Into the Interview Ready →</a><a href="https://www.amazon.com/dp/B0HQ3PYZ1S" target="_blank" rel="noopener">Spot the AI Scam →</a></div>
+    <p class="group reveal">Staying safe with AI</p>
+    <div class="books two">
+      <a class="book reveal" href="https://simplehand.net/l/spot-the-ai-scam">
+        <div class="img"><img src="https://public-files.gumroad.com/qxctc5tnjmf7chz6suy3fugky9pi" alt="Spot the AI Scam Before It Costs You cover"></div>
+        <div class="body"><span class="tag">AI safety · 55 pages</span><h3>Spot the AI Scam Before It Costs You</h3><p>Protect your family from voice clones, deepfakes and fake messages with one habit: pause, verify, then act.</p><div class="meta"><span class="price">$5.99</span><span class="go">View guide →</span></div></div>
+      </a>
+      <a class="book reveal" href="https://simplehand.net/l/set-ai-rules-for-kids">
+        <div class="img"><img src="https://public-files.gumroad.com/ncod8qaiqinj55r28hwm0td4gj0j" alt="Set AI Rules Your Kids Will Actually Follow cover"></div>
+        <div class="body"><span class="tag">Parents · 55 pages</span><h3>Set AI Rules Your Kids Will Actually Follow</h3><p>Calm, clear house rules for kids and teens: homework help, AI companions and chatbot safety at home.</p><div class="meta"><span class="price">$5.99</span><span class="go">View guide →</span></div></div>
+      </a>
+    </div>
+  </section>
+
+  <a class="kit reveal" href="https://simplehand.net/l/job-hunt-kit">
+    <div class="pair"><img src="https://public-files.gumroad.com/v366qiz86okofa85brh3u5mp82vy" alt="The CV That Gets Called Back cover"><img src="https://public-files.gumroad.com/n50d2lxq8blxm91ukfyjtfw3ik5f" alt="Walk Into the Interview Ready cover"></div>
+    <div>
+      <p class="eyebrow">Bundle</p>
+      <h3>The Job Hunt Kit</h3>
+      <p>From application to interview. Both career guides together, so you tailor every CV and walk in ready.</p>
+      <div class="row"><span class="now">$10.99</span><span class="was">$13.98</span><span class="save">Save $2.99</span><span class="btn primary" style="margin-left:auto">Get the kit <span class="arr">→</span></span></div>
+    </div>
+  </a>
+
+  <section class="how">
+    <div class="reveal"><div class="n">01</div><h4>Focused</h4><p>Every guide solves one specific problem. No filler, no 400-page detours.</p></div>
+    <div class="reveal"><div class="n">02</div><h4>Practical</h4><p>Clear steps, real examples and ready-to-use tools you can apply right away.</p></div>
+    <div class="reveal"><div class="n">03</div><h4>Done today</h4><p>Short chapters built so you finish the task, not just the reading.</p></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <p class="eyebrow reveal">Questions</p>
+    <h2 class="reveal">Good to know</h2>
+    <details><summary>Are the free guides really free?</summary><p>Yes. Enter $0 at checkout. If you want to support the work, you can pay what you like.</p></details>
+    <details><summary>What format are the guides?</summary><p>PDF. You download it right after purchase and keep it forever. It also stays in your Gumroad Library. Some guides are also available as Kindle eBooks on Amazon.</p></details>
+    <details><summary>Do I need any paid tools?</summary><p>No. Guides that use AI work with the free versions of popular tools. Paid plans just give you more usage.</p></details>
+    <details><summary>Will the guides be updated?</summary><p>Each guide shows its edition date. When we release a new edition, you get it in your Library.</p></details>
+    <details><summary>I have a problem with my file. Who do I contact?</summary><p>Email <a href="mailto:help@simplehand.net">help@simplehand.net</a> or DM <a href="https://x.com/SimpleHand" target="_blank" rel="noopener">@SimpleHand</a> on X. We usually reply within a day.</p></details>
+  </section>
+
+  <section class="signup reveal">
+    <div><h2>New guides, first</h2><p>One short email when a new guide is out. No spam, unsubscribe anytime.</p></div>
+    <form data-gumroad-follow>
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+      <button class="btn primary" type="submit">Notify me</button>
+      <div class="msg" data-gumroad-follow-message></div>
+    </form>
+  </section>
+
+  <footer><span>© 2026 SimpleHand · <a href="https://simplehand.net/about">About us</a></span><span><a href="mailto:help@simplehand.net">help@simplehand.net</a> · <a href="https://x.com/SimpleHand" target="_blank" rel="noopener" aria-label="X"><span class="ico x"></span></a> · <a href="https://www.pinterest.com/trySimpleHand/" target="_blank" rel="noopener" aria-label="Pinterest"><span class="ico pin"></span></a></span></footer>
+</div>
+</body>
+</html>
